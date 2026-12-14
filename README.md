@@ -25,13 +25,13 @@ An expert full-stack development team for Claude Code that builds for web, Andro
 
 A live side panel that opens when you send a prompt and shows every agent that works: your main session, the dev-team agents and any other subagent. Closing it lasts until your next prompt.
 
-- **One card per working agent:** the animated `assets/robot.svg` as a profile picture with rounded corners, the agent's name, run number (loop cycle), stage, task, what it is doing right now, tokens, tool calls and elapsed time.
+- **One card per working agent:** an animated robot as a profile picture with rounded corners, the agent's name, run number (loop cycle), stage, task, what it is doing right now, tokens, tool calls and elapsed time.
 - **Tech lead card:** while no agent is running but the main session is working.
 - **Finished list and totals:** the last six finished runs with tokens, tools and time; loops (agents that ran more than once).
 
 Open it again with `/agents-board`, or in the desktop app right-click in the chat and choose **Show Agents Board**. The terminal shows it as text, without pictures. It only displays information and never blocks or changes an agent or tool call.
 
-The panel is a hooks module, so it needs a Claude Code version that supports mods. If you had the separate `agent-board` plugin, uninstall it.
+The panel is a hooks module, so it needs a Claude Code version that supports mods.
 
 ## Install
 
@@ -63,6 +63,12 @@ The workflows never commit, push, create a remote repository or make anything pu
 The security agent tests **only your own app running locally** (localhost, 127.0.0.1, local containers). It writes only to the project's `security/` folder, never attacks external hosts, and stops to ask you whenever a step needs a manual action (installing a tool, a password, starting Docker).
 
 Scanning tools are optional. The agent uses what it finds (semgrep, bandit, pip-audit, npm audit, osv-scanner, gitleaks, trivy, ZAP, nuclei and others), lists anything missing with its official install command, and reports what it could not run. Note your tool locations in `~/.claude/CLAUDE.md` so audits find them at once.
+
+## What it runs and what data it touches
+
+- **No servers, no telemetry:** the plugin has no MCP server, makes no network requests of its own and collects nothing.
+- **Panel code:** reads its own robot picture from the plugin folder, and watches prompts, turns, agent runs and tool calls so it can show what each agent is doing (tool name, file name, search pattern or command description, token and call counts). This stays in your Claude Code session and is not written to disk or sent anywhere. It does not change prompts or tool calls.
+- **Agents and skills:** work with Claude Code's normal tools under your own permission settings. Some steps run commands in your project (builds, tests, Git, security scanners) and some agents search the web for documentation and vulnerability advisories.
 
 ## License
 
