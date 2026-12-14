@@ -8,35 +8,22 @@ argument-hint: "[project name] (defaults to the project folder name)"
 
 Project name (optional): $ARGUMENTS
 
-## 1. Read the user's setup choice
+## 1. Settings
 
-The plugin asks these when it is installed or enabled; the user changes them with `/plugin configure dev-team@<marketplace>` or in `/config`:
+Ask the user where this project's repository should live, unless the project's `CLAUDE.md` already records it:
 
-- Where repos live: `${user_config.git_remote_mode}`
-- Local repositories folder: `${user_config.local_repo_root}`
-- Remote base URL: `${user_config.remote_url_base}`
+- **Local folder:** a bare repository in a folder they choose (external drive, NAS). Ask for the folder.
+- **Remote host:** GitHub, GitLab or another Git server. Ask for the account or group URL the new repository goes under.
 
-A value that is empty, or still shows `${user_config...}` literally, is **not set**.
+After setup, offer to record the answer in the project's `CLAUDE.md` so it is not asked again.
 
-- Mode `Local folder` with a folder set → go to **Local folder**.
-- Mode `Remote host` with a base URL set → go to **Remote host**.
-- Anything else (mode `Ask each time`, or the mode's value is missing) → ask the user in ONE message and wait:
-  > Where should this project's Git repository live?
-  > 1. **Your own remote** (GitHub, GitLab, Bitbucket, a company server) - give the account/group URL, e.g. `https://github.com/your-name`, or the full URL of an empty repo you already created.
-  > 2. **A local folder** (external drive, NAS, synced folder) - give the folder path, e.g. `D:\GitRepos` or `~/GitRepos`.
-  > 3. **No remote for now** - Git only in the project folder.
-  >
-  > Tip: save your answer with `/plugin configure dev-team@<marketplace>` so I don't ask again.
-
-  Never guess a location, and never fall back to a folder or account the user did not give you.
-
-## 2. Common steps (every mode)
+## 2. Common steps (either choice)
 
 Work in the project folder (where you are building). Never run this inside the remotes folder or inside another project's repo.
 
 1. Repository name: `$ARGUMENTS` if given, else the project folder name; lowercase it and replace anything outside `a-z 0-9 . _ -` with `-`.
 2. If the folder is not a Git repo: `git init -b main`.
-3. `.gitignore`: if missing, create it from `gitignore-template.txt` in this skill's base directory (`${CLAUDE_SKILL_DIR}`), adding the stack sections that apply (Node if `package.json`, Python if `requirements.txt`/`pyproject.toml`/`manage.py`, Flutter if `pubspec.yaml`). Never overwrite an existing `.gitignore`; suggest additions instead.
+3. `.gitignore`: if missing, create it from the block in `gitignore-template.md` in this skill's base directory, adding the stack sections that apply (Node if `package.json`, Python if `requirements.txt`/`pyproject.toml`/`manage.py`, Flutter if `pubspec.yaml`). Never overwrite an existing `.gitignore`; suggest additions instead.
 4. If `origin` already exists (`git remote get-url origin`): if it is the intended remote, say so and stop here; if it points elsewhere, **do not change it** - tell the user and ask.
 
 ## 3a. Local folder

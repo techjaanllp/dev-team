@@ -19,7 +19,7 @@ Run read-only. Record tool version, command and output summary in the report. If
 | Containers/IaC | Trivy | `trivy fs .` and `trivy image <img>` |
 | Dart/Flutter | pub | `dart pub outdated`, `dart pub deps`, check advisories for each package |
 | Django config | Django | `python manage.py check --deploy` |
-| Electron | electronegativity | `npx @doyensec/electronegativity -i .` |
+| Electron | electronegativity | `npx --no-install @doyensec/electronegativity -i .` |
 | Mobile static | MobSF (local) | upload build to a local MobSF instance only |
 
 ## Finding the tools on this machine

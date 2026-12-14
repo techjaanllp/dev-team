@@ -1,6 +1,6 @@
 {
   "name": "dev-team",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "Expert full-stack agent dev team for web, mobile and desktop apps in any framework: 8 role agents, engineering practice skills, stack skills (Flutter, React Native, Electron, Django, Flask/FastAPI, web), security testing skills, SEO, and the build-app, update-app and setup-git-repo workflows.",
   "author": {
     "name": "TECHJAAN"
@@ -9,25 +9,15 @@
   "homepage": "https://github.com/techjaanllp/dev-team",
   "repository": "https://github.com/techjaanllp/dev-team",
   "icon": "./.claude-plugin/icon.png",
-  "types": "./types/index.d.ts",
-  "keywords": ["agents", "workflow", "flutter", "react-native", "electron", "django", "flask", "security", "seo"],
-  "userConfig": {
-    "git_remote_mode": {
-      "type": "string",
-      "title": "Where new project repositories live",
-      "description": "Local folder: a bare repo per project in a folder you choose (external drive, NAS). Remote host: your GitHub, GitLab or other Git server. Ask each time: the workflow asks for every new project.",
-      "options": ["Ask each time", "Local folder", "Remote host"],
-      "default": "Ask each time"
-    },
-    "local_repo_root": {
-      "type": "directory",
-      "title": "Local repositories folder",
-      "description": "Used when the mode is Local folder. Each project gets <folder>/<project>.git, for example D:\\GitRepos or ~/GitRepos."
-    },
-    "remote_url_base": {
-      "type": "string",
-      "title": "Remote base URL",
-      "description": "Used when the mode is Remote host. The account or group new repos go under, for example https://github.com/your-name or git@gitlab.com:your-group."
-    }
-  }
+  "keywords": [
+    "agents",
+    "workflow",
+    "flutter",
+    "react-native",
+    "electron",
+    "django",
+    "flask",
+    "security",
+    "seo"
+  ]
 }
