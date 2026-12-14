@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200" role="img" aria-label="Front view of a friendly robot with a working screen on its body">
+<title>Robot at work</title>
+<style>
+.head{transform-origin:500px 625px;animation:head 11s ease-in-out infinite}
+@keyframes head{0%,8%{transform:translate(0,0) rotate(0)}18%,27%{transform:translate(3px,2px) rotate(2.2deg)}
+36%{transform:translate(1px,7px) rotate(.8deg)}41%{transform:translate(1px,1px) rotate(.6deg)}
+52%,62%{transform:translate(-4px,0) rotate(-2.4deg)}74%{transform:translate(0,4px) rotate(-.6deg)}
+84%,90%{transform:translate(2px,-3px) rotate(1.2deg)}100%{transform:translate(0,0) rotate(0)}}
+.body{animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3px)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-in-out infinite}
+.bulb{animation:bulb 1.8s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes bulb{0%,100%{opacity:.05}50%{opacity:.85}}
+.spin{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.happy{transform-box:fill-box;transform-origin:center;animation:happy 9s infinite}
+.open{transform-box:fill-box;transform-origin:center;opacity:0;animation:open 9s infinite}
+@keyframes happy{0%,45%{opacity:1;transform:scaleY(1)}46.5%{opacity:1;transform:scaleY(.12)}
+46.6%,74.9%{opacity:0;transform:scaleY(.12)}75%{opacity:1;transform:scaleY(.12)}77%,88%{opacity:1;transform:scaleY(1)}
+89.5%{opacity:1;transform:scaleY(.2)}91%,100%{opacity:1;transform:scaleY(1)}}
+.open{transform-box:fill-box;transform-origin:center;opacity:0;animation:open 9s infinite}
+@keyframes happy{0%,44%{opacity:1;transform:scaleY(1)}46%{opacity:0;transform:scaleY(.15)}
+47%,75%{opacity:0;transform:scaleY(.15)}77%{opacity:1;transform:scaleY(1)}
+88%{transform:scaleY(1)}89.5%{transform:scaleY(.2)}91%,100%{opacity:1;transform:scaleY(1)}}
+@keyframes open{0%,46.5%{opacity:0;transform:scaleY(.12)}46.6%{opacity:1;transform:scaleY(.12)}
+49%,57%{opacity:1;transform:scaleY(1)}58.5%{opacity:1;transform:scaleY(.08)}60%,69%{opacity:1;transform:scaleY(1)}
+70%{opacity:1;transform:scaleY(.08)}71.5%,73%{opacity:1;transform:scaleY(1)}74.9%{opacity:1;transform:scaleY(.12)}
+75%,100%{opacity:0;transform:scaleY(.12)}}
+.gaze{animation:gaze 9s ease-in-out infinite}
+@keyframes gaze{0%,50%{transform:translate(0,0)}53%,57%{transform:translate(12px,8px)}
+62%,67%{transform:translate(-8px,7px)}72%,100%{transform:translate(0,0)}}
+@keyframes glow{0%,100%{opacity:.04}50%{opacity:.09}}text{font-family:Consolas,'DejaVu Sans Mono',Menlo,monospace}</style>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1d4a"/><stop offset="1" stop-color="#2f2654"/></linearGradient>
+<linearGradient id="headfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#e6e4fc"/><stop offset="1" stop-color="#a8a0da"/></linearGradient>
+<linearGradient id="torso" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a69ede"/><stop offset="0.22" stop-color="#eeecff"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="0.78" stop-color="#eeecff"/><stop offset="1" stop-color="#a69ede"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6890"/><stop offset="0.4" stop-color="#24223c"/><stop offset="1" stop-color="#0f0e1f"/></linearGradient>
+<linearGradient id="silverh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d79a3"/><stop offset="0.35" stop-color="#efedfc"/><stop offset="1" stop-color="#8f8bb4"/></linearGradient>
+<linearGradient id="capL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b86b8"/><stop offset="0.45" stop-color="#f4f2ff"/><stop offset="1" stop-color="#c3bfe4"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000"/><stop offset="0.18" stop-color="#00000000"/><stop offset="0.82" stop-color="#00000000"/><stop offset="1" stop-color="#000000"/></linearGradient>
+<linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181a33"/><stop offset="0.35" stop-color="#05060f"/><stop offset="1" stop-color="#020208"/></linearGradient>
+<linearGradient id="rainbow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="180" spreadMethod="repeat"><stop offset="0.000" stop-color="#ff2d2d"/><stop offset="0.167" stop-color="#ffff2d"/><stop offset="0.333" stop-color="#2dff2d"/><stop offset="0.500" stop-color="#2dffff"/><stop offset="0.667" stop-color="#2d2dff"/><stop offset="0.833" stop-color="#ff2dff"/><stop offset="1.000" stop-color="#ff2d2d"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 180" dur="2.4s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="blue" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#9fe4ff" stop-opacity="1"/><stop offset="0.35" stop-color="#3fa8ff" stop-opacity="0.7"/><stop offset="1" stop-color="#2a6bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="orb" cx="0.4" cy="0.35" r="0.65"><stop offset="0" stop-color="#e8fbff" stop-opacity="1"/><stop offset="0.45" stop-color="#7fd6ff" stop-opacity="1"/><stop offset="1" stop-color="#2483e8" stop-opacity="1"/></radialGradient>
+<radialGradient id="purple" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#9a6bff" stop-opacity="0.45"/><stop offset="1" stop-color="#9a6bff" stop-opacity="0"/></radialGradient>
+<filter id="b3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="b7" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="b16" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+<clipPath id="screen"><rect x="235" y="715" width="530" height="375" rx="26"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1000" height="1200" rx="0" fill="url(#wall)" />
+<ellipse cx="500" cy="560" rx="500" ry="560" fill="url(#purple)" />
+<ellipse cx="500" cy="1150" rx="330" ry="22" fill="#120a22" opacity=".6" filter="url(#b7)"/>
+<g class="body">
+<path d="M224 720 C232 662 330 650 500 650 C670 650 768 662 776 720 L806 1070 Q814 1142 720 1145 L280 1145 Q186 1142 194 1070Z" fill="url(#torso)" stroke="#8780bd" stroke-width="3"/>
+<ellipse cx="500" cy="658" rx="100" ry="18" fill="#26233f" />
+<rect x="223" y="703" width="554" height="399" rx="38" fill="#b4aee0" />
+<rect x="229" y="709" width="542" height="387" rx="32" fill="#171630" />
+<rect x="235" y="715" width="530" height="375" rx="26" fill="#03040b" />
+<g clip-path="url(#screen)">
+<path d="M265 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M295 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M325 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M355 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M385 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M415 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M445 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M475 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M505 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M535 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M565 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M595 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M625 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M655 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M685 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M715 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M745 715 V1090" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 745 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 775 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 805 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 835 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 865 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 895 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 925 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 955 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 985 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 1015 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 1045 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<path d="M235 1075 H765" fill="none" stroke="#141a42" stroke-width="1" opacity=".55"/>
+<circle cx="260" cy="752" r="13" fill="#5dffb0" filter="url(#b7)"><animate attributeName="opacity" values="1;.05;1" dur="1s" begin="0s" repeatCount="indefinite"/></circle>
+<circle cx="260" cy="752" r="7" fill="#5dffb0" ><animate attributeName="opacity" values="1;.3;1" dur="1s" begin="0s" repeatCount="indefinite"/></circle>
+<text x="278" y="749" fill="#ffffff" font-size="13" xml:space="preserve" font-weight="bold">AGENT</text>
+<text x="278" y="765" fill="#5dffb0" font-size="12" xml:space="preserve" font-weight="bold">ACTIVE</text>
+<rect x="342" y="724" width="410" height="58" rx="8" fill="#080b1f" stroke="#252b5e" stroke-width="1.5"/>
+<clipPath id="graph"><rect x="344" y="726" width="406" height="54" rx="7"/></clipPath><g clip-path="url(#graph)">
+<path d="M342 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M356 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M370 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M384 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M398 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M412 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M426 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M440 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M454 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M468 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M482 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M496 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M510 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M524 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M538 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M552 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M566 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M580 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M594 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M608 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M622 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M636 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M650 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M664 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M678 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M692 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M706 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M720 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M734 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M748 724 V782" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M342 738 H752" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M342 753 H752" fill="none" stroke="#10312e" stroke-width="1"/>
+<path d="M342 768 H752" fill="none" stroke="#10312e" stroke-width="1"/>
+<g><animateTransform attributeName="transform" type="translate" from="0 0" to="-410 0" dur="5s" repeatCount="indefinite"/>
+<path d="M342.0 762 L354.0 762 L359.0 758 L364.0 755 L369.0 758 L374.0 762 L382.0 762 L386.0 767 L392.0 732 L398.0 777 L403.0 762 L412.0 762 L418.0 756 L424.0 751 L430.0 756 L436.0 762 L444.5 762 L456.5 762 L461.5 758 L466.5 755 L471.5 758 L476.5 762 L484.5 762 L488.5 767 L494.5 732 L500.5 777 L505.5 762 L514.5 762 L520.5 756 L526.5 751 L532.5 756 L538.5 762 L547.0 762 L559.0 762 L564.0 758 L569.0 755 L574.0 758 L579.0 762 L587.0 762 L591.0 767 L597.0 732 L603.0 777 L608.0 762 L617.0 762 L623.0 756 L629.0 751 L635.0 756 L641.0 762 L649.5 762 L661.5 762 L666.5 758 L671.5 755 L676.5 758 L681.5 762 L689.5 762 L693.5 767 L699.5 732 L705.5 777 L710.5 762 L719.5 762 L725.5 756 L731.5 751 L737.5 756 L743.5 762 L752.0 762 L764.0 762 L769.0 758 L774.0 755 L779.0 758 L784.0 762 L792.0 762 L796.0 767 L802.0 732 L808.0 777 L813.0 762 L822.0 762 L828.0 756 L834.0 751 L840.0 756 L846.0 762 L854.5 762 L866.5 762 L871.5 758 L876.5 755 L881.5 758 L886.5 762 L894.5 762 L898.5 767 L904.5 732 L910.5 777 L915.5 762 L924.5 762 L930.5 756 L936.5 751 L942.5 756 L948.5 762 L957.0 762 L969.0 762 L974.0 758 L979.0 755 L984.0 758 L989.0 762 L997.0 762 L1001.0 767 L1007.0 732 L1013.0 777 L1018.0 762 L1027.0 762 L1033.0 756 L1039.0 751 L1045.0 756 L1051.0 762 L1059.5 762 L1071.5 762 L1076.5 758 L1081.5 755 L1086.5 758 L1091.5 762 L1099.5 762 L1103.5 767 L1109.5 732 L1115.5 777 L1120.5 762 L1129.5 762 L1135.5 756 L1141.5 751 L1147.5 756 L1153.5 762 L1162.0 762 L1174.0 762 L1179.0 758 L1184.0 755 L1189.0 758 L1194.0 762 L1202.0 762 L1206.0 767 L1212.0 732 L1218.0 777 L1223.0 762 L1232.0 762 L1238.0 756 L1244.0 751 L1250.0 756 L1256.0 762" fill="none" stroke="#5dffb0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#b3)"/>
+<path d="M342.0 762 L354.0 762 L359.0 758 L364.0 755 L369.0 758 L374.0 762 L382.0 762 L386.0 767 L392.0 732 L398.0 777 L403.0 762 L412.0 762 L418.0 756 L424.0 751 L430.0 756 L436.0 762 L444.5 762 L456.5 762 L461.5 758 L466.5 755 L471.5 758 L476.5 762 L484.5 762 L488.5 767 L494.5 732 L500.5 777 L505.5 762 L514.5 762 L520.5 756 L526.5 751 L532.5 756 L538.5 762 L547.0 762 L559.0 762 L564.0 758 L569.0 755 L574.0 758 L579.0 762 L587.0 762 L591.0 767 L597.0 732 L603.0 777 L608.0 762 L617.0 762 L623.0 756 L629.0 751 L635.0 756 L641.0 762 L649.5 762 L661.5 762 L666.5 758 L671.5 755 L676.5 758 L681.5 762 L689.5 762 L693.5 767 L699.5 732 L705.5 777 L710.5 762 L719.5 762 L725.5 756 L731.5 751 L737.5 756 L743.5 762 L752.0 762 L764.0 762 L769.0 758 L774.0 755 L779.0 758 L784.0 762 L792.0 762 L796.0 767 L802.0 732 L808.0 777 L813.0 762 L822.0 762 L828.0 756 L834.0 751 L840.0 756 L846.0 762 L854.5 762 L866.5 762 L871.5 758 L876.5 755 L881.5 758 L886.5 762 L894.5 762 L898.5 767 L904.5 732 L910.5 777 L915.5 762 L924.5 762 L930.5 756 L936.5 751 L942.5 756 L948.5 762 L957.0 762 L969.0 762 L974.0 758 L979.0 755 L984.0 758 L989.0 762 L997.0 762 L1001.0 767 L1007.0 732 L1013.0 777 L1018.0 762 L1027.0 762 L1033.0 756 L1039.0 751 L1045.0 756 L1051.0 762 L1059.5 762 L1071.5 762 L1076.5 758 L1081.5 755 L1086.5 758 L1091.5 762 L1099.5 762 L1103.5 767 L1109.5 732 L1115.5 777 L1120.5 762 L1129.5 762 L1135.5 756 L1141.5 751 L1147.5 756 L1153.5 762 L1162.0 762 L1174.0 762 L1179.0 758 L1184.0 755 L1189.0 758 L1194.0 762 L1202.0 762 L1206.0 767 L1212.0 732 L1218.0 777 L1223.0 762 L1232.0 762 L1238.0 756 L1244.0 751 L1250.0 756 L1256.0 762" fill="none" stroke="#5dffb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<circle cx="740" cy="758.5" r="4" fill="#ffffff" ><animate attributeName="cy" values="758.5;760.5;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;760.4;758.8;757.4;756.2;755.0;756.2;757.4;758.8;760.4;762.0;762.0;762.0;762.0;762.0;764.5;767.0;755.3;743.7;732.0;747.0;762.0;777.0;771.0;765.0;762.0;762.0;762.0;762.0;762.0;760.0;758.0;756.0;754.3;752.7;751.0;752.7;754.3;756.0;758.0;760.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;760.8;759.2;757.7;756.5;755.3;755.9;757.1;758.4;760.0;761.6;762.0;762.0;762.0;762.0;763.9;766.4;758.2;746.6;734.9;743.2;758.2;773.2;772.5;766.5;762.0;762.0;762.0;762.0;762.0;760.5;758.5;756.5;754.8;753.1;751.4;752.2;753.9;755.6;757.5;759.5;761.5;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;761.2;759.6;758.0;756.8;755.6;755.6;756.8;758.0;759.6;761.2;762.0;762.0;762.0;762.0;763.2;765.8;761.2;749.5;737.8;739.5;754.5;769.5;774.0;768.0;762.0;762.0;762.0;762.0;762.0;761.0;759.0;757.0;755.2;753.5;751.8;751.8;753.5;755.2;757.0;759.0;761.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;762.0;761.6;760.0;758.4;757.1;755.9;755.3;756.5;757.7;759.2;760.8;762.0;762.0;762.0;762.0;762.6;765.1;764.1;752.4;740.8;735.8;750.8;765.8;775.5;769.5;763.5;762.0;762.0;762.0;762.0;761.5;759.5;757.5;755.6;753.9;752.2;751.4;753.1;754.8;756.5;758.5" dur="5s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="248" y="794" width="234" height="286" rx="10" fill="#080b1f" stroke="#252b5e" stroke-width="1.5"/>
+<clipPath id="codebox"><rect x="250" y="800" width="230" height="275"/></clipPath><g clip-path="url(#codebox)">
+<g><animateTransform type="translate" attributeName="transform" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0410;0.0500;0.0910;0.1000;0.1410;0.1500;0.1910;0.2000;0.2410;0.2500;0.2910;0.3000;0.3410;0.3500;0.3910;0.4000;0.4410;0.4500;0.4910;0.5000;0.5410;0.5500;0.5910;0.6000;0.6410;0.6500;0.6910;0.7000;0.7410;0.7500;0.7910;0.8000;0.8410;0.8500;0.8910;0.9000;0.9410;0.9500;0.9910;1.0000" values="0 0;0 0;0 -21;0 -21;0 -42;0 -42;0 -63;0 -63;0 -84;0 -84;0 -105;0 -105;0 -126;0 -126;0 -147;0 -147;0 -168;0 -168;0 -189;0 -189;0 -210;0 -210;0 -231;0 -231;0 -252;0 -252;0 -273;0 -273;0 -294;0 -294;0 -315;0 -315;0 -336;0 -336;0 -357;0 -357;0 -378;0 -378;0 -399;0 -399;0 -420" />
+<text x="258" y="816" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="76" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">class </tspan><tspan fill="#ffd166">Agent</tspan><tspan fill="#e8e8ff">:</tspan></text>
+<text x="258" y="837" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">  def </tspan><tspan fill="#62c2ff">think</tspan><tspan fill="#e8e8ff">(self, task):</tspan></text>
+<text x="258" y="858" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="164" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">    plan = </tspan><tspan fill="#62c2ff">self.plan</tspan><tspan fill="#e8e8ff">(task)</tspan></text>
+<text x="258" y="879" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="133" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">    for </tspan><tspan fill="#e8e8ff">step </tspan><tspan fill="#c79bff">in </tspan><tspan fill="#e8e8ff">plan:</tspan></text>
+<text x="258" y="900" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      tool = </tspan><tspan fill="#62c2ff">select</tspan><tspan fill="#e8e8ff">(step)</tspan></text>
+<text x="258" y="921" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="164" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      out = </tspan><tspan fill="#62c2ff">tool.run</tspan><tspan fill="#e8e8ff">(step)</tspan></text>
+<text x="258" y="942" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="126" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">      if not </tspan><tspan fill="#e8e8ff">out.ok:</tspan></text>
+<text x="258" y="963" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">        self.</tspan><tspan fill="#62c2ff">reflect</tspan><tspan fill="#e8e8ff">(out)</tspan></text>
+<text x="258" y="984" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="133" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      memory.</tspan><tspan fill="#62c2ff">add</tspan><tspan fill="#e8e8ff">(out)</tspan></text>
+<text x="258" y="1005" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">    return </tspan><tspan fill="#62c2ff">merge</tspan><tspan fill="#e8e8ff">(memory)</tspan></text>
+<text x="258" y="1026" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="114" lengthAdjust="spacingAndGlyphs"><tspan fill="#6a70a8"># retrieve context</tspan></text>
+<text x="258" y="1047" fill="#e8e8ff" font-size="11.5" xml:space="preserve" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">docs = </tspan><tspan fill="#62c2ff">search</tspan><tspan fill="#e8e8ff">(query, k=</tspan><tspan fill="#ffd166">8</tspan><tspan fill="#e8e8ff">)</tspan></text>
+<clipPath id="code12"><rect x="257" y="1052" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0375;1.0000" values="0;130;130" /></rect></clipPath>
+<text x="258" y="1068" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code12)" textLength="126" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">ctx = </tspan><tspan fill="#62c2ff">rank</tspan><tspan fill="#e8e8ff">(docs)[:</tspan><tspan fill="#ffd166">4</tspan><tspan fill="#e8e8ff">]</tspan></text>
+<clipPath id="code13"><rect x="257" y="1073" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0500;0.0875;1.0000" values="0;0;130;130" /></rect></clipPath>
+<text x="258" y="1089" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code13)" textLength="126" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">async def </tspan><tspan fill="#62c2ff">run</tspan><tspan fill="#e8e8ff">(jobs):</tspan></text>
+<clipPath id="code14"><rect x="257" y="1094" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.1375;1.0000" values="0;0;137;137" /></rect></clipPath>
+<text x="258" y="1110" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code14)" textLength="133" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">  await </tspan><tspan fill="#62c2ff">gather</tspan><tspan fill="#e8e8ff">(*jobs)</tspan></text>
+<clipPath id="code15"><rect x="257" y="1115" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.1500;0.1875;1.0000" values="0;0;156;156" /></rect></clipPath>
+<text x="258" y="1131" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code15)" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">log.</tspan><tspan fill="#62c2ff">info</tspan><tspan fill="#e8e8ff">(</tspan><tspan fill="#5dffb0">"tests passed"</tspan><tspan fill="#e8e8ff">)</tspan></text>
+<clipPath id="code16"><rect x="257" y="1136" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.2375;1.0000" values="0;0;156;156" /></rect></clipPath>
+<text x="258" y="1152" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code16)" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">score = </tspan><tspan fill="#62c2ff">evaluate</tspan><tspan fill="#e8e8ff">(answer)</tspan></text>
+<clipPath id="code17"><rect x="257" y="1157" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.2875;1.0000" values="0;0;124;124" /></rect></clipPath>
+<text x="258" y="1173" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code17)" textLength="120" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">while </tspan><tspan fill="#e8e8ff">score &lt; </tspan><tspan fill="#ffd166">0.95</tspan><tspan fill="#e8e8ff">:</tspan></text>
+<clipPath id="code18"><rect x="257" y="1178" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.3000;0.3375;1.0000" values="0;0;162;162" /></rect></clipPath>
+<text x="258" y="1194" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code18)" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">  answer = </tspan><tspan fill="#62c2ff">refine</tspan><tspan fill="#e8e8ff">(answer)</tspan></text>
+<clipPath id="code19"><rect x="257" y="1199" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.3500;0.3875;1.0000" values="0;0;143;143" /></rect></clipPath>
+<text x="258" y="1215" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code19)" textLength="139" lengthAdjust="spacingAndGlyphs"><tspan fill="#62c2ff">deploy</tspan><tspan fill="#e8e8ff">(answer, </tspan><tspan fill="#5dffb0">"prod"</tspan><tspan fill="#e8e8ff">)</tspan></text>
+<clipPath id="code20"><rect x="257" y="1220" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.4000;0.4375;1.0000" values="0;0;80;80" /></rect></clipPath>
+<text x="258" y="1236" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code20)" textLength="76" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">class </tspan><tspan fill="#ffd166">Agent</tspan><tspan fill="#e8e8ff">:</tspan></text>
+<clipPath id="code21"><rect x="257" y="1241" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.4500;0.4875;1.0000" values="0;0;156;156" /></rect></clipPath>
+<text x="258" y="1257" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code21)" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">  def </tspan><tspan fill="#62c2ff">think</tspan><tspan fill="#e8e8ff">(self, task):</tspan></text>
+<clipPath id="code22"><rect x="257" y="1262" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.5000;0.5375;1.0000" values="0;0;168;168" /></rect></clipPath>
+<text x="258" y="1278" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code22)" textLength="164" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">    plan = </tspan><tspan fill="#62c2ff">self.plan</tspan><tspan fill="#e8e8ff">(task)</tspan></text>
+<clipPath id="code23"><rect x="257" y="1283" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.5500;0.5875;1.0000" values="0;0;137;137" /></rect></clipPath>
+<text x="258" y="1299" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code23)" textLength="133" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">    for </tspan><tspan fill="#e8e8ff">step </tspan><tspan fill="#c79bff">in </tspan><tspan fill="#e8e8ff">plan:</tspan></text>
+<clipPath id="code24"><rect x="257" y="1304" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.6000;0.6375;1.0000" values="0;0;162;162" /></rect></clipPath>
+<text x="258" y="1320" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code24)" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      tool = </tspan><tspan fill="#62c2ff">select</tspan><tspan fill="#e8e8ff">(step)</tspan></text>
+<clipPath id="code25"><rect x="257" y="1325" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.6500;0.6875;1.0000" values="0;0;168;168" /></rect></clipPath>
+<text x="258" y="1341" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code25)" textLength="164" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      out = </tspan><tspan fill="#62c2ff">tool.run</tspan><tspan fill="#e8e8ff">(step)</tspan></text>
+<clipPath id="code26"><rect x="257" y="1346" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.7000;0.7375;1.0000" values="0;0;130;130" /></rect></clipPath>
+<text x="258" y="1362" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code26)" textLength="126" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">      if not </tspan><tspan fill="#e8e8ff">out.ok:</tspan></text>
+<clipPath id="code27"><rect x="257" y="1367" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.7500;0.7875;1.0000" values="0;0;162;162" /></rect></clipPath>
+<text x="258" y="1383" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code27)" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">        self.</tspan><tspan fill="#62c2ff">reflect</tspan><tspan fill="#e8e8ff">(out)</tspan></text>
+<clipPath id="code28"><rect x="257" y="1388" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.8000;0.8375;1.0000" values="0;0;137;137" /></rect></clipPath>
+<text x="258" y="1404" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code28)" textLength="133" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">      memory.</tspan><tspan fill="#62c2ff">add</tspan><tspan fill="#e8e8ff">(out)</tspan></text>
+<clipPath id="code29"><rect x="257" y="1409" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.8500;0.8875;1.0000" values="0;0;156;156" /></rect></clipPath>
+<text x="258" y="1425" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code29)" textLength="152" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">    return </tspan><tspan fill="#62c2ff">merge</tspan><tspan fill="#e8e8ff">(memory)</tspan></text>
+<clipPath id="code30"><rect x="257" y="1430" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.9000;0.9375;1.0000" values="0;0;118;118" /></rect></clipPath>
+<text x="258" y="1446" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code30)" textLength="114" lengthAdjust="spacingAndGlyphs"><tspan fill="#6a70a8"># retrieve context</tspan></text>
+<clipPath id="code31"><rect x="257" y="1451" height="21" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.9500;0.9875;1.0000" values="0;0;162;162" /></rect></clipPath>
+<text x="258" y="1467" fill="#e8e8ff" font-size="11.5" xml:space="preserve" clip-path="url(#code31)" textLength="158" lengthAdjust="spacingAndGlyphs"><tspan fill="#e8e8ff">docs = </tspan><tspan fill="#62c2ff">search</tspan><tspan fill="#e8e8ff">(query, k=</tspan><tspan fill="#ffd166">8</tspan><tspan fill="#e8e8ff">)</tspan></text>
+</g>
+<rect x="258" y="1058" width="6.3" height="13.5" fill="#62c2ff"><animate attributeName="x" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0375;0.0500;0.0875;0.1000;0.1375;0.1500;0.1875;0.2000;0.2375;0.2500;0.2875;0.3000;0.3375;0.3500;0.3875;0.4000;0.4375;0.4500;0.4875;0.5000;0.5375;0.5500;0.5875;0.6000;0.6375;0.6500;0.6875;0.7000;0.7375;0.7500;0.7875;0.8000;0.8375;0.8500;0.8875;0.9000;0.9375;0.9500;0.9875;1.0000" values="258;386;258;386;258;393;258;412;258;412;258;380;258;418;258;399;258;336;258;412;258;424;258;393;258;418;258;424;258;386;258;418;258;393;258;412;258;374;258;418;418" /><animate attributeName="opacity" values="1;.2;1" dur="0.5s" begin="0s" repeatCount="indefinite"/></rect></g>
+<rect x="490" y="794" width="262" height="198" rx="10" fill="#030510" stroke="#252b5e" stroke-width="1.5"/>
+<rect x="491" y="795" width="260" height="20" rx="9" fill="#161b3d" />
+<circle cx="502" cy="805" r="3.8" fill="#ff5f57" ></circle>
+<circle cx="515" cy="805" r="3.8" fill="#febc2e" ></circle>
+<circle cx="528" cy="805" r="3.8" fill="#28c840" ></circle>
+<text x="621" y="809" fill="#8f95cc" font-size="10" xml:space="preserve" text-anchor="middle">agent@core: ~</text>
+<clipPath id="termbox"><rect x="492" y="816" width="258" height="172"/></clipPath><g clip-path="url(#termbox)">
+<g><animateTransform type="translate" attributeName="transform" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0512;0.0625;0.1137;0.1250;0.1762;0.1875;0.2387;0.2500;0.3013;0.3125;0.3638;0.3750;0.4263;0.4375;0.4888;0.5000;0.5513;0.5625;0.6138;0.6250;0.6763;0.6875;0.7388;0.7500;0.8013;0.8125;0.8638;0.8750;0.9263;0.9375;0.9888;1.0000" values="0 0.0;0 0.0;0 -16.5;0 -16.5;0 -33.0;0 -33.0;0 -49.5;0 -49.5;0 -66.0;0 -66.0;0 -82.5;0 -82.5;0 -99.0;0 -99.0;0 -115.5;0 -115.5;0 -132.0;0 -132.0;0 -148.5;0 -148.5;0 -165.0;0 -165.0;0 -181.5;0 -181.5;0 -198.0;0 -198.0;0 -214.5;0 -214.5;0 -231.0;0 -231.0;0 -247.5;0 -247.5;0 -264.0" />
+<text x="499" y="830.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="127" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">git pull origin main</tspan></text>
+<text x="499" y="846.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="121" lengthAdjust="spacingAndGlyphs"><tspan fill="#8f95cc">  Already up to date.</tspan></text>
+<text x="499" y="863.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="191" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">pip install -r requirements.txt</tspan></text>
+<text x="499" y="879.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="144" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">  ✓ 42 packages installed</tspan></text>
+<text x="499" y="896.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="64" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">pytest -q</tspan></text>
+<text x="499" y="912.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="191" lengthAdjust="spacingAndGlyphs"><tspan fill="#8f95cc">  ........................ [100%]</tspan></text>
+<text x="499" y="929.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="116" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">  48 passed in 2.31s</tspan></text>
+<text x="499" y="945.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="144" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">agent run --task deploy</tspan></text>
+<text x="499" y="962.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" textLength="139" lengthAdjust="spacingAndGlyphs"><tspan fill="#62c2ff">  → planning 14 subtasks</tspan></text>
+<clipPath id="term9"><rect x="498" y="967.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0075;1.0000" values="0;120;120" /></rect></clipPath>
+<text x="499" y="978.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term9)" textLength="116" lengthAdjust="spacingAndGlyphs"><tspan fill="#c79bff">  → tool: web_search</tspan></text>
+<clipPath id="term10"><rect x="498" y="983.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1094;1.0000" values="0;0;166;166" /></rect></clipPath>
+<text x="499" y="995.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term10)" textLength="162" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">docker build -t agent:v2 .</tspan></text>
+<clipPath id="term11"><rect x="498" y="1000.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.1250;0.1325;1.0000" values="0;0;160;160" /></rect></clipPath>
+<text x="499" y="1011.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term11)" textLength="156" lengthAdjust="spacingAndGlyphs"><tspan fill="#62c2ff">  [+] Building 8.4s (12/12)</tspan></text>
+<clipPath id="term12"><rect x="498" y="1016.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.1875;0.2344;1.0000" values="0;0;177;177" /></rect></clipPath>
+<text x="499" y="1028.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term12)" textLength="173" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">kubectl apply -f deploy.yaml</tspan></text>
+<clipPath id="term13"><rect x="498" y="1033.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.2575;1.0000" values="0;0;171;171" /></rect></clipPath>
+<text x="499" y="1044.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term13)" textLength="167" lengthAdjust="spacingAndGlyphs"><tspan fill="#ffd166">  deployment.apps/agent ready</tspan></text>
+<clipPath id="term14"><rect x="498" y="1049.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.3125;0.3594;1.0000" values="0;0;154;154" /></rect></clipPath>
+<text x="499" y="1061.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term14)" textLength="150" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">curl -s localhost/health</tspan></text>
+<clipPath id="term15"><rect x="498" y="1066.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.3750;0.3825;1.0000" values="0;0;102;102" /></rect></clipPath>
+<text x="499" y="1077.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term15)" textLength="98" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">  {"status":"ok"}</tspan></text>
+<clipPath id="term16"><rect x="498" y="1082.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.4375;0.4844;1.0000" values="0;0;131;131" /></rect></clipPath>
+<text x="499" y="1094.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term16)" textLength="127" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">git pull origin main</tspan></text>
+<clipPath id="term17"><rect x="498" y="1099.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.5000;0.5075;1.0000" values="0;0;125;125" /></rect></clipPath>
+<text x="499" y="1110.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term17)" textLength="121" lengthAdjust="spacingAndGlyphs"><tspan fill="#8f95cc">  Already up to date.</tspan></text>
+<clipPath id="term18"><rect x="498" y="1115.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.5625;0.6094;1.0000" values="0;0;195;195" /></rect></clipPath>
+<text x="499" y="1127.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term18)" textLength="191" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">pip install -r requirements.txt</tspan></text>
+<clipPath id="term19"><rect x="498" y="1132.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.6250;0.6325;1.0000" values="0;0;148;148" /></rect></clipPath>
+<text x="499" y="1143.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term19)" textLength="144" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">  ✓ 42 packages installed</tspan></text>
+<clipPath id="term20"><rect x="498" y="1148.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.6875;0.7344;1.0000" values="0;0;68;68" /></rect></clipPath>
+<text x="499" y="1160.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term20)" textLength="64" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">pytest -q</tspan></text>
+<clipPath id="term21"><rect x="498" y="1165.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.7500;0.7575;1.0000" values="0;0;195;195" /></rect></clipPath>
+<text x="499" y="1176.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term21)" textLength="191" lengthAdjust="spacingAndGlyphs"><tspan fill="#8f95cc">  ........................ [100%]</tspan></text>
+<clipPath id="term22"><rect x="498" y="1181.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.8125;0.8200;1.0000" values="0;0;120;120" /></rect></clipPath>
+<text x="499" y="1193.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term22)" textLength="116" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">  48 passed in 2.31s</tspan></text>
+<clipPath id="term23"><rect x="498" y="1198.0" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.8750;0.9219;1.0000" values="0;0;148;148" /></rect></clipPath>
+<text x="499" y="1209.5" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term23)" textLength="144" lengthAdjust="spacingAndGlyphs"><tspan fill="#5dffb0">$ </tspan><tspan fill="#ffffff">agent run --task deploy</tspan></text>
+<clipPath id="term24"><rect x="498" y="1214.5" height="16.5" width="0"><animate attributeName="width" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.9375;0.9450;1.0000" values="0;0;143;143" /></rect></clipPath>
+<text x="499" y="1226.0" fill="#e8e8ff" font-size="10.5" xml:space="preserve" clip-path="url(#term24)" textLength="139" lengthAdjust="spacingAndGlyphs"><tspan fill="#62c2ff">  → planning 14 subtasks</tspan></text>
+</g>
+<rect x="499" y="969" width="5.8" height="12.5" fill="#62c2ff"><animate attributeName="x" dur="12s" repeatCount="indefinite" keyTimes="0.0000;0.0075;0.0625;0.1094;0.1250;0.1325;0.1875;0.2344;0.2500;0.2575;0.3125;0.3594;0.3750;0.3825;0.4375;0.4844;0.5000;0.5075;0.5625;0.6094;0.6250;0.6325;0.6875;0.7344;0.7500;0.7575;0.8125;0.8200;0.8750;0.9219;0.9375;0.9450;1.0000" values="499;616;499;663;499;657;499;674;499;668;499;651;499;599;499;628;499;622;499;692;499;645;499;565;499;692;499;616;499;645;499;640;640" /><animate attributeName="opacity" values="1;.2;1" dur="0.5s" begin="0s" repeatCount="indefinite"/></rect></g>
+<rect x="490" y="998" width="262" height="58" rx="9" fill="#080b1f" stroke="#252b5e" stroke-width="1.5"/>
+<rect x="500" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(503.5 1006) scale(.667)"><title>search</title>
+<path d="M10 4a6 6 0 1 0 .1 0 M14.5 14.5 L20 20" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;1;0;0;1;0;1;0;1;1" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="500" y="1003" width="23" height="22" rx="5" fill="#62c2ff" opacity=".22"/>
+<rect x="500" y="1003" width="23" height="22" rx="5" fill="none" stroke="#62c2ff" stroke-width="1.5"/>
+<g transform="translate(503.5 1006) scale(.667)">
+<path d="M10 4a6 6 0 1 0 .1 0 M14.5 14.5 L20 20" fill="none" stroke="#62c2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="544" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(547.5 1006) scale(.667)"><title>terminal</title>
+<path d="M3 5h18v14H3z M6 9l4 3-4 3 M12 16h6" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0;0;0;0;1;0;1" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="544" y="1003" width="23" height="22" rx="5" fill="#5ee7ff" opacity=".22"/>
+<rect x="544" y="1003" width="23" height="22" rx="5" fill="none" stroke="#5ee7ff" stroke-width="1.5"/>
+<g transform="translate(547.5 1006) scale(.667)">
+<path d="M3 5h18v14H3z M6 9l4 3-4 3 M12 16h6" fill="none" stroke="#5ee7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="588" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(591.5 1006) scale(.667)"><title>code</title>
+<path d="M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;1;0;0;0;0;1;1;1" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="588" y="1003" width="23" height="22" rx="5" fill="#ff6b8f" opacity=".22"/>
+<rect x="588" y="1003" width="23" height="22" rx="5" fill="none" stroke="#ff6b8f" stroke-width="1.5"/>
+<g transform="translate(591.5 1006) scale(.667)">
+<path d="M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14" fill="none" stroke="#ff6b8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="632" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(635.5 1006) scale(.667)"><title>database</title>
+<path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;0;1;0;0;1;0;0;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="632" y="1003" width="23" height="22" rx="5" fill="#ffd166" opacity=".22"/>
+<rect x="632" y="1003" width="23" height="22" rx="5" fill="none" stroke="#ffd166" stroke-width="1.5"/>
+<g transform="translate(635.5 1006) scale(.667)">
+<path d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="676" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(679.5 1006) scale(.667)"><title>web</title>
+<path d="M12 3a9 9 0 1 0 .1 0 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;1;0;0;1;0;1;0;0;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="676" y="1003" width="23" height="22" rx="5" fill="#c79bff" opacity=".22"/>
+<rect x="676" y="1003" width="23" height="22" rx="5" fill="none" stroke="#c79bff" stroke-width="1.5"/>
+<g transform="translate(679.5 1006) scale(.667)">
+<path d="M12 3a9 9 0 1 0 .1 0 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18" fill="none" stroke="#c79bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="720" y="1003" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(723.5 1006) scale(.667)"><title>files</title>
+<path d="M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7 M9 17h7" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0;0;0;0;0;0;0;1;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="720" y="1003" width="23" height="22" rx="5" fill="#5dffb0" opacity=".22"/>
+<rect x="720" y="1003" width="23" height="22" rx="5" fill="none" stroke="#5dffb0" stroke-width="1.5"/>
+<g transform="translate(723.5 1006) scale(.667)">
+<path d="M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7 M9 17h7" fill="none" stroke="#5dffb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="500" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(503.5 1032) scale(.667)"><title>image</title>
+<path d="M3 5h18v14H3z M3 17l5-6 4 4 3-3 6 6 M16 8.5a1.2 1.2 0 1 0 .1 0" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;0;1;0;0;1;0;1;1;1;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="500" y="1029" width="23" height="22" rx="5" fill="#5dffb0" opacity=".22"/>
+<rect x="500" y="1029" width="23" height="22" rx="5" fill="none" stroke="#5dffb0" stroke-width="1.5"/>
+<g transform="translate(503.5 1032) scale(.667)">
+<path d="M3 5h18v14H3z M3 17l5-6 4 4 3-3 6 6 M16 8.5a1.2 1.2 0 1 0 .1 0" fill="none" stroke="#5dffb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="544" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(547.5 1032) scale(.667)"><title>chat</title>
+<path d="M4 4h16v12H11l-5 4v-4H4z M8 9h8 M8 12h5" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0;1;0;0;0;0;0;1;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="544" y="1029" width="23" height="22" rx="5" fill="#62c2ff" opacity=".22"/>
+<rect x="544" y="1029" width="23" height="22" rx="5" fill="none" stroke="#62c2ff" stroke-width="1.5"/>
+<g transform="translate(547.5 1032) scale(.667)">
+<path d="M4 4h16v12H11l-5 4v-4H4z M8 9h8 M8 12h5" fill="none" stroke="#62c2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="588" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(591.5 1032) scale(.667)"><title>git</title>
+<path d="M7 4a2 2 0 1 0 .1 0 M7 16a2 2 0 1 0 .1 0 M17 6a2 2 0 1 0 .1 0 M7 8v8 M17 10c0 5-10 2-10 6" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;0;1;1;1;1;0;0;1;1;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="588" y="1029" width="23" height="22" rx="5" fill="#5ee7ff" opacity=".22"/>
+<rect x="588" y="1029" width="23" height="22" rx="5" fill="none" stroke="#5ee7ff" stroke-width="1.5"/>
+<g transform="translate(591.5 1032) scale(.667)">
+<path d="M7 4a2 2 0 1 0 .1 0 M7 16a2 2 0 1 0 .1 0 M17 6a2 2 0 1 0 .1 0 M7 8v8 M17 10c0 5-10 2-10 6" fill="none" stroke="#5ee7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="632" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(635.5 1032) scale(.667)"><title>api</title>
+<path d="M9 3v5 M15 3v5 M6 8h12v4a6 6 0 0 1-12 0z M12 18v3" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;0;0;0;0;0;1;0;0;0;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="632" y="1029" width="23" height="22" rx="5" fill="#ff6b8f" opacity=".22"/>
+<rect x="632" y="1029" width="23" height="22" rx="5" fill="none" stroke="#ff6b8f" stroke-width="1.5"/>
+<g transform="translate(635.5 1032) scale(.667)">
+<path d="M9 3v5 M15 3v5 M6 8h12v4a6 6 0 0 1-12 0z M12 18v3" fill="none" stroke="#ff6b8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="676" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(679.5 1032) scale(.667)"><title>memory</title>
+<path d="M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;0;1;1;1;1;0;1;1;1" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="676" y="1029" width="23" height="22" rx="5" fill="#ffd166" opacity=".22"/>
+<rect x="676" y="1029" width="23" height="22" rx="5" fill="none" stroke="#ffd166" stroke-width="1.5"/>
+<g transform="translate(679.5 1032) scale(.667)">
+<path d="M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="720" y="1029" width="23" height="22" rx="5" fill="#10153a" />
+<g transform="translate(723.5 1032) scale(.667)"><title>gear</title>
+<path d="M12 8.5a3.5 3.5 0 1 0 .1 0 M12 2v4 M12 18v4 M2 12h4 M18 12h4 M5 5l3 3 M16 16l3 3 M19 5l-3 3 M8 16l-3 3" fill="none" stroke="#4b5290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;0;1;0;0;1;1;0;0;1;0;0" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" calcMode="discrete"/>
+<rect x="720" y="1029" width="23" height="22" rx="5" fill="#c79bff" opacity=".22"/>
+<rect x="720" y="1029" width="23" height="22" rx="5" fill="none" stroke="#c79bff" stroke-width="1.5"/>
+<g transform="translate(723.5 1032) scale(.667)">
+<path d="M12 8.5a3.5 3.5 0 1 0 .1 0 M12 2v4 M12 18v4 M2 12h4 M18 12h4 M5 5l3 3 M16 16l3 3 M19 5l-3 3 M8 16l-3 3" fill="none" stroke="#c79bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g></g>
+<rect x="490" y="1064" width="262" height="16" rx="8" fill="#0c1540" />
+<clipPath id="bar"><rect x="490" y="1064" width="262" height="16" rx="8"/></clipPath><g clip-path="url(#bar)">
+<g><animateTransform attributeName="transform" type="translate" from="0 0" to="26 0" dur=".7s" repeatCount="indefinite"/>
+<path d="M438 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M451 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M464 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M477 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M490 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M503 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M516 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M529 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M542 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M555 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M568 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M581 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M594 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M607 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M620 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M633 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M646 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M659 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M672 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M685 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M698 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M711 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M724 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M737 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M750 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M763 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+<path d="M776 1081 l12 -18 h10 l-12 18z" fill="#6fd0ff" />
+<path d="M789 1081 l12 -18 h10 l-12 18z" fill="#2f8cff" />
+</g>
+</g>
+<path d="M262 720 L380 720 L262 870Z" fill="#ffffff" opacity=".035"/>
+</g></g>
+<rect x="440" y="590" width="120" height="70" rx="12" fill="url(#metal)" />
+<rect x="432" y="614" width="136" height="8" rx="4" fill="#4b486c" />
+<rect x="432" y="630" width="136" height="8" rx="4" fill="#4b486c" />
+<rect x="432" y="646" width="136" height="8" rx="4" fill="#4b486c" />
+<g class="head">
+<g >
+<circle class="halo" cx="204" cy="104" r="76" fill="url(#blue)"/>
+<path d="M214 292 L204 104" fill="none" stroke="#57547a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M211 292 L201 104" fill="none" stroke="#d8d6ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M214 292 L212 258" fill="none" stroke="#9a97bd" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="204" cy="104" rx="29" ry="29" fill="url(#orb)" />
+<circle class="bulb" cx="204" cy="104" r="29" fill="#f2feff"/>
+<path d="M208 300 C172 308 160 340 160 385 C160 430 172 462 208 470Z" fill="url(#capL)" stroke="#57547f" stroke-width="3"/>
+<rect x="206" y="284" width="24" height="202" rx="10" fill="url(#metal)" />
+<rect x="210" y="290" width="16" height="190" rx="8" fill="url(#rainbow)" filter="url(#b7)"/>
+<rect x="212" y="292" width="12" height="186" rx="6" fill="url(#rainbow)" />
+<rect x="212" y="292" width="12" height="186" rx="6" fill="url(#shade)" opacity=".6"/>
+<rect x="228" y="288" width="24" height="194" rx="9" fill="url(#silverh)" stroke="#4d4a70" stroke-width="2"/>
+<rect x="250" y="300" width="22" height="170" rx="8" fill="url(#metal)" />
+</g>
+<g transform="translate(1000 0) scale(-1 1)">
+<circle class="halo" cx="204" cy="104" r="76" fill="url(#blue)"/>
+<path d="M214 292 L204 104" fill="none" stroke="#57547a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M211 292 L201 104" fill="none" stroke="#d8d6ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M214 292 L212 258" fill="none" stroke="#9a97bd" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="204" cy="104" rx="29" ry="29" fill="url(#orb)" />
+<circle class="bulb" cx="204" cy="104" r="29" fill="#f2feff"/>
+<path d="M208 300 C172 308 160 340 160 385 C160 430 172 462 208 470Z" fill="url(#capL)" stroke="#57547f" stroke-width="3"/>
+<rect x="206" y="284" width="24" height="202" rx="10" fill="url(#metal)" />
+<rect x="210" y="290" width="16" height="190" rx="8" fill="url(#rainbow)" filter="url(#b7)"/>
+<rect x="212" y="292" width="12" height="186" rx="6" fill="url(#rainbow)" />
+<rect x="212" y="292" width="12" height="186" rx="6" fill="url(#shade)" opacity=".6"/>
+<rect x="228" y="288" width="24" height="194" rx="9" fill="url(#silverh)" stroke="#4d4a70" stroke-width="2"/>
+<rect x="250" y="300" width="22" height="170" rx="8" fill="url(#metal)" />
+</g>
+<rect x="262" y="160" width="476" height="440" rx="96" fill="url(#headfill)" stroke="#8a83c2" stroke-width="3"/>
+<rect x="276" y="172" width="448" height="414" rx="84" fill="none" stroke="#ffffff" stroke-width="4" opacity=".55"/>
+<path d="M300 256 C304 214 332 190 380 184" fill="none" stroke="#5db8ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#b3)"/>
+<path d="M400 180 H600" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".9" filter="url(#b3)"/>
+<rect x="298" y="206" width="404" height="342" rx="68" fill="#b4aee0" />
+<rect x="304" y="212" width="392" height="330" rx="62" fill="url(#visor)" stroke="#171630" stroke-width="7"/>
+<path d="M330 270 Q346 240 376 234 L352 330 Q338 346 328 334Z" fill="#3d6bd8" opacity=".4" filter="url(#b3)"/>
+<path d="M420 226 H610" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".25"/>
+<rect x="304" y="212" width="392" height="330" rx="62" fill="url(#blue)" opacity=".14"/>
+<g class="happy">
+<path d="M364 368 C372 314 448 314 456 368" fill="none" stroke="#2374ff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#b7)"/>
+<path d="M364 368 C372 314 448 314 456 368" fill="none" stroke="#62c2ff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="happy">
+<path d="M544 368 C552 314 628 314 636 368" fill="none" stroke="#2374ff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#b7)"/>
+<path d="M544 368 C552 314 628 314 636 368" fill="none" stroke="#62c2ff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="gaze">
+<g class="open">
+<ellipse cx="410" cy="350" rx="36" ry="44" fill="#2374ff" filter="url(#b7)"/>
+<ellipse cx="410" cy="350" rx="33" ry="41" fill="#62c2ff" />
+<ellipse cx="420" cy="335" rx="9" ry="9" fill="#ffffff" />
+</g>
+<g class="open">
+<ellipse cx="590" cy="350" rx="36" ry="44" fill="#2374ff" filter="url(#b7)"/>
+<ellipse cx="590" cy="350" rx="33" ry="41" fill="#62c2ff" />
+<ellipse cx="600" cy="335" rx="9" ry="9" fill="#ffffff" />
+</g>
+</g>
+<g transform="translate(-224 6)">
+<path d="M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z" fill="#2374ff" filter="url(#b7)"><animate attributeName="d" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.15;0.25;0.3;0.34;0.37;0.4;0.43;0.46;0.54;0.57;0.68;0.73;1" values="M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M681 440 C707 450 742 454 770 445 C765 476 746 490 724 488 C699 486 683 466 681 440Z;M681 440 C707 450 742 454 770 445 C765 476 746 490 724 488 C699 486 683 466 681 440Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M695 448 C710 450 736 452 755 452 C750 463 738 468 724 467 C709 466 699 458 695 448Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M695 448 C710 450 736 452 755 452 C750 463 738 468 724 467 C709 466 699 458 695 448Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M708 455 C712 443 738 443 742 456 C743 470 735 478 724 478 C712 478 705 468 708 455Z;M708 455 C712 443 738 443 742 456 C743 470 735 478 724 478 C712 478 705 468 708 455Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z"/></path>
+<path d="M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z" fill="#a8e0ff"><animate attributeName="d" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.15;0.25;0.3;0.34;0.37;0.4;0.43;0.46;0.54;0.57;0.68;0.73;1" values="M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M681 440 C707 450 742 454 770 445 C765 476 746 490 724 488 C699 486 683 466 681 440Z;M681 440 C707 450 742 454 770 445 C765 476 746 490 724 488 C699 486 683 466 681 440Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M695 448 C710 450 736 452 755 452 C750 463 738 468 724 467 C709 466 699 458 695 448Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M695 448 C710 450 736 452 755 452 C750 463 738 468 724 467 C709 466 699 458 695 448Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M708 455 C712 443 738 443 742 456 C743 470 735 478 724 478 C712 478 705 468 708 455Z;M708 455 C712 443 738 443 742 456 C743 470 735 478 724 478 C712 478 705 468 708 455Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z;M689 444 C708 456 736 460 761 450 C756 466 740 475 723 473 C704 471 692 460 689 444Z"/></path>
+</g>
+</g></svg>

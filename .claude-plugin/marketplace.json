@@ -1,0 +1,18 @@
+{
+  "name": "techjaan",
+  "owner": {
+    "name": "TECHJAAN"
+  },
+  "metadata": {
+    "description": "The TECHJAAN dev-team plugin for Claude Code.",
+    "version": "1.4.0"
+  },
+  "plugins": [
+    {
+      "name": "dev-team",
+      "source": "./",
+      "description": "Expert full-stack agent dev team for web, mobile and desktop apps in any framework: 8 role agents, engineering practice skills, stack skills (Flutter, React Native, Electron, Django, Flask/FastAPI, web), security testing skills, SEO, and the build-app, update-app and setup-git-repo workflows. Includes the Agents Board pane.",
+      "version": "1.4.0"
+    }
+  ]
+}
