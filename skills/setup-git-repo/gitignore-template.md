@@ -1,3 +1,8 @@
+# .gitignore template
+
+Copy the lines inside the block into the project's `.gitignore`.
+
+```gitignore
 # Secrets and local config
 .env
 .env.*
@@ -38,3 +43,4 @@ __pycache__/
 build/
 .flutter-plugins*
 *.iml
+```

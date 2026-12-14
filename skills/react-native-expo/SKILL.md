@@ -25,9 +25,9 @@ __tests__/
 
 ## Commands
 - Install: `npm install` (or the lockfile's package manager)
-- Run: `npx expo start`; Android `npx expo run:android`; iOS `npx expo run:ios` (macOS only)
-- Type check: `npx tsc --noEmit`; lint: `npx eslint .`
-- Test: `npx jest` (React Native Testing Library); e2e: Maestro or Detox
+- Run: `npx --no-install expo start`; Android `npx --no-install expo run:android`; iOS `npx --no-install expo run:ios` (macOS only)
+- Type check: `npx --no-install tsc --noEmit`; lint: `npx --no-install eslint .`
+- Test: `npx --no-install jest` (React Native Testing Library); e2e: Maestro or Detox
 - Build/release: `eas build --platform android|ios`; updates: `eas update`
 
 ## Pitfalls

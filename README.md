@@ -21,40 +21,13 @@ An expert full-stack development team for Claude Code that builds for web, Andro
 
 `skills/build-app/PROJECT_CLAUDE_TEMPLATE.md` is the per-project `CLAUDE.md` template.
 
-## Agents Board
-
-A live side panel that opens when you send a prompt and shows every agent that works: your main session, the dev-team agents and any other subagent. Closing it lasts until your next prompt.
-
-- **One card per working agent:** an animated robot as a profile picture with rounded corners, the agent's name, run number (loop cycle), stage, task, what it is doing right now, tokens, tool calls and elapsed time.
-- **Tech lead card:** while no agent is running but the main session is working.
-- **Finished list and totals:** the last six finished runs with tokens, tools and time; loops (agents that ran more than once).
-
-Open it again with `/agents-board`, or in the desktop app right-click in the chat and choose **Show Agents Board**. The terminal shows it as text, without pictures. It only displays information and never blocks or changes an agent or tool call.
-
-The panel is a hooks module, so it needs a Claude Code version that supports mods.
-
 ## Install
 
-```
-/plugin marketplace add techjaanllp/dev-team
-/plugin install dev-team@techjaan
-```
+Add **dev-team** from the plugin directory, then start a new session. Skills and agents are namespaced: `/dev-team:build-app`, `/dev-team:update-app`, agent `dev-team:developer`.
 
-In the Claude desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `techjaanllp/dev-team`, then add **dev-team**.
+## Setup
 
-Start a new session afterwards. Skills and agents are namespaced: `/dev-team:build-app`, `/dev-team:update-app`, agent `dev-team:developer`.
-
-## Setup questions
-
-When you install or enable the plugin, Claude Code asks:
-
-| Setting | What it does |
-|---|---|
-| Where new project repositories live | `Local folder`, `Remote host`, or `Ask each time` (default) |
-| Local repositories folder | For `Local folder`: each project gets `<folder>/<project>.git` |
-| Remote base URL | For `Remote host`: e.g. `https://github.com/your-name` or `git@gitlab.com:your-group` |
-
-Change them any time with `/plugin configure dev-team@techjaan` or in `/config`. With nothing saved, the workflow asks you for each new project.
+There is nothing to configure. When a new project needs a repository, `setup-git-repo` asks where it should live: a local folder you choose, or a Git host.
 
 The workflows never commit, push, create a remote repository or make anything public without your explicit yes.
 
@@ -66,8 +39,7 @@ Scanning tools are optional. The agent uses what it finds (semgrep, bandit, pip-
 
 ## What it runs and what data it touches
 
-- **No servers, no telemetry:** the plugin has no MCP server, makes no network requests of its own and collects nothing.
-- **Panel code:** reads its own robot picture from the plugin folder, and watches prompts, turns, agent runs and tool calls so it can show what each agent is doing (tool name, file name, search pattern or command description, token and call counts). This stays in your Claude Code session and is not written to disk or sent anywhere. It does not change prompts or tool calls.
+- **No servers, no hooks, no telemetry:** the plugin is agents and skills written in Markdown. It collects nothing and sends nothing of its own.
 - **Agents and skills:** work with Claude Code's normal tools under your own permission settings. Some steps run commands in your project (builds, tests, Git, security scanners) and some agents search the web for documentation and vulnerability advisories.
 
 ## License
