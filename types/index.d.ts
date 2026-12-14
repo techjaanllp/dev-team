@@ -6,9 +6,9 @@ export type AgentRun = {
   id: string
   /** The Agent tool call that started it (its final token count arrives there). */
   callId: string
-  /** Dev-team role, e.g. "developer". */
+  /** Agent type without the plugin prefix, e.g. "developer". */
   type: string
-  /** Workflow stage, e.g. "Build". */
+  /** Workflow stage, e.g. "Build"; "Other" for agents outside the dev team. */
   stage: string
   /** The short task description the lead gave. */
   task: string

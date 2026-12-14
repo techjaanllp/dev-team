@@ -23,9 +23,9 @@ An expert full-stack development team for Claude Code that builds for web, Andro
 
 ## Agents Board
 
-A live side panel that opens when a dev-team agent starts (the same eight roles copied into `~/.claude/agents` count too).
+A live side panel that opens when you send a prompt and shows every agent that works: your main session, the dev-team agents and any other subagent. Closing it lasts until your next prompt.
 
-- **One card per working agent:** the animated `assets/robot.svg` as a round profile picture, the agent's name, run number (loop cycle), stage, task, what it is doing right now, tokens, tool calls and elapsed time.
+- **One card per working agent:** the animated `assets/robot.svg` as a profile picture with rounded corners, the agent's name, run number (loop cycle), stage, task, what it is doing right now, tokens, tool calls and elapsed time.
 - **Tech lead card:** while no agent is running but the main session is working.
 - **Finished list and totals:** the last six finished runs with tokens, tools and time; loops (agents that ran more than once).
 

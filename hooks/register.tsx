@@ -26,6 +26,9 @@ const STAGE_OF: Record<string, string> = {
 }
 const SPIN = ['◐', '◓', '◑', '◒']
 const MAX_RUNS = 100
+// Picture widths in pixels: a working card's and a finished row's. Height is 6/5 of it.
+const CARD_PICTURE = 130
+const ROW_PICTURE = 40
 
 // Module variable only steers the animation timer; the drawing reads $.state.
 let anyRunning = false
@@ -40,17 +43,17 @@ async function quietly(work: () => Promise<unknown>): Promise<void> {
   }
 }
 
-/**
- * The dev-team role a spawned agent is, or null for any other agent. A bare
- * name counts too: the same eight agents copied into ~/.claude/agents.
- */
-function roleOf(subagentType: string): string | null {
-  const name = subagentType.replace(/^dev-team:/, '')
-  return Object.hasOwn(STAGE_OF, name) ? name : null
-}
+/** An agent's name without its plugin prefix, e.g. "developer". */
+const shortType = (subagentType: string) => subagentType.replace(/^[^:]+:/, '')
+/** The dev team's roles have a workflow stage; any other agent is "Other". */
+const stageOf = (type: string) => (Object.hasOwn(STAGE_OF, type) ? (STAGE_OF[type] ?? 'Other') : 'Other')
+
+// Prompts a person sent themselves: typed, from the desktop app or another SDK
+// host, or over Remote Control. Notifications and other sessions' messages are not.
+const PERSON = ['composer', 'sdk', 'bridge']
 
 /** "docs-writer" shows as "Docs writer". */
-const displayName = (role: string) => role.charAt(0).toUpperCase() + role.slice(1).replace('-', ' ')
+const displayName = (type: string) => type.charAt(0).toUpperCase() + type.slice(1).replace(/-/g, ' ')
 
 function fmtTokens(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
@@ -97,20 +100,17 @@ function describe(e: { tool: string } & Record<string, unknown>): string {
 let avatarSource: string | null = null
 
 /**
- * The agents' profile picture: assets/robot.svg itself, whole and unedited,
- * placed inside a circle just large enough to hold the whole robot. The fill
- * around it repeats the picture's own wall gradient.
+ * The agents' profile picture: assets/robot.svg itself, whole and unedited, as a
+ * rectangle with rounded corners in the picture's own 5:6 shape.
  */
 async function loadAvatar($: EngineInterface): Promise<string | null> {
   if (avatarSource) return avatarSource
   try {
     const robotSvg = await $.fs.read(`${$.plugin.root}/assets/robot.svg`)
     avatarSource =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-170 -50 1340 1340" width="96" height="96">' +
-      '<defs><clipPath id="pfp"><circle cx="500" cy="620" r="670"/></clipPath>' +
-      '<linearGradient id="pfpwall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1200">' +
-      '<stop offset="0" stop-color="#1d1d4a"/><stop offset="1" stop-color="#2f2654"/></linearGradient></defs>' +
-      '<g clip-path="url(#pfp)"><rect x="-170" y="-50" width="1340" height="1340" fill="url(#pfpwall)"/>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200">' +
+      '<defs><clipPath id="pfp"><rect width="1000" height="1200" rx="90"/></clipPath></defs>' +
+      '<g clip-path="url(#pfp)">' +
       robotSvg +
       '</g></svg>'
   } catch {
@@ -181,6 +181,14 @@ export const register: Register = on => {
     return { text: 'Agents Board opened.' }
   })
 
+  // Open with the person's own prompt, not only when a subagent starts: much of
+  // the work (a skill such as /dev-team:seo, a small fix) is the main session's
+  // alone, shown as the "Tech lead" card.
+  on('prompt.submit', async ($, e, next) => {
+    if (PERSON.includes(e.origin.kind)) await quietly(() => openPane($))
+    return next(e)
+  })
+
   // A row in the desktop app's right-click menu.
   on('ui.render', { component: 'ContextMenu' }, ($, e) => {
     const { Button, Text } = $.ui.resolve(e)
@@ -212,13 +220,13 @@ export const register: Register = on => {
   // A new agent run starts.
   on('agent.spawn', async ($, e, next) => {
     const res = await next(e)
-    const type = roleOf(e.subagentType)
-    if (res.deny || !res.agentId || !type) return res
+    if (res.deny || !res.agentId) return res
+    const type = shortType(e.subagentType)
     const run: AgentRun = {
       id: res.agentId,
       callId: e.tool_use_id,
       type,
-      stage: STAGE_OF[type] ?? 'Other',
+      stage: stageOf(type),
       task: e.description,
       run: 1,
       status: 'running',
@@ -303,15 +311,15 @@ export const register: Register = on => {
     // The terminal has no Svg, so it shows text only.
     const Svg = 'Svg' in els ? els.Svg : null
     const avatar = Svg ? await loadAvatar($) : null
-    const robot = (key: string, size: number) =>
+    const robot = (key: string, width: number) =>
       Svg && avatar ? (
         <Svg
           key={key}
           source={avatar}
           // The name is already in the text beside it.
           alt="Robot at work"
-          width={size}
-          height={size}
+          width={width}
+          height={(width * 6) / 5}
           // Drawn in a frame so the picture's own animation runs.
           isInteractive
         />
@@ -339,67 +347,68 @@ export const register: Register = on => {
       <Box flexDirection="column" gap={1}>
         {list.length === 0 && !showLead && (
           <Text dimColor>
-            No agents yet. Run /dev-team:build-app or /dev-team:update-app and each agent appears here while it works.
+            No agents yet. Each agent appears here while it works.
           </Text>
         )}
 
         {showLead && (
-          <Box key="lead" flexDirection="column" borderStyle="round" borderColor="claude" paddingX={1}>
-            <Box flexDirection="row" columnGap={1}>
-              {robot('face-lead', 96)}
-              <Box flexDirection="column">
-                <Box flexDirection="row" columnGap={1}>
-                  <Text bold color="claude">
-                    {spin} Tech lead
-                  </Text>
-                  <Text dimColor>planning and coordinating</Text>
-                </Box>
-                <Text dimColor maxLines={1}>
-                  Works on its own until the next agent starts
+          <Box key="lead" flexDirection="row" columnGap={2} borderStyle="round" borderColor="claude" paddingX={1}>
+            {/* The picture holds the left side, top to bottom; every detail sits beside it. */}
+            <Box flexDirection="column" flexShrink={0} justifyContent="center">
+              {robot('face-lead', CARD_PICTURE)}
+            </Box>
+            <Box flexDirection="column" flexGrow={1} flexShrink={1}>
+              <Box flexDirection="row" columnGap={1}>
+                <Text bold color="claude">
+                  {spin} Tech lead
+                </Text>
+                <Text dimColor>planning and coordinating</Text>
+              </Box>
+              <Text dimColor maxLines={1}>
+                Works on its own until the next agent starts
+              </Text>
+              <Box borderStyle="round" borderColor="suggestion" paddingX={1}>
+                <Text italic maxLines={2}>
+                  💬 {leadNow.bubble}
+                  {dots}
                 </Text>
               </Box>
-            </Box>
-            <Box borderStyle="round" borderColor="suggestion" paddingX={1}>
-              <Text italic maxLines={2}>
-                💬 {leadNow.bubble}
-                {dots}
+              <Progress label="Tech lead working" />
+              <Text dimColor>
+                {leadNow.tools} tool calls · {fmtTime(now - leadNow.startedAt)}
               </Text>
             </Box>
-            <Progress label="Tech lead working" />
-            <Text dimColor>
-              {leadNow.tools} tool calls · {fmtTime(now - leadNow.startedAt)}
-            </Text>
           </Box>
         )}
 
         {active.map(r => (
-          <Box key={r.id} flexDirection="column" borderStyle="round" borderColor="claude" paddingX={1}>
-            <Box flexDirection="row" columnGap={1}>
-              {robot(`face-${r.id}`, 96)}
-              <Box flexDirection="column">
-                <Box flexDirection="row" columnGap={1}>
-                  <Text bold color="claude">
-                    {spin} {displayName(r.type)}
-                  </Text>
-                  <Text dimColor>
-                    run {r.run} · {r.stage}
-                  </Text>
-                </Box>
-                <Text dimColor maxLines={1}>
-                  {r.task}
+          <Box key={r.id} flexDirection="row" columnGap={2} borderStyle="round" borderColor="claude" paddingX={1}>
+            <Box flexDirection="column" flexShrink={0} justifyContent="center">
+              {robot(`face-${r.id}`, CARD_PICTURE)}
+            </Box>
+            <Box flexDirection="column" flexGrow={1} flexShrink={1}>
+              <Box flexDirection="row" columnGap={1}>
+                <Text bold color="claude">
+                  {spin} {displayName(r.type)}
+                </Text>
+                <Text dimColor>
+                  run {r.run} · {r.stage}
                 </Text>
               </Box>
-            </Box>
-            <Box borderStyle="round" borderColor="suggestion" paddingX={1}>
-              <Text italic maxLines={2}>
-                💬 {r.bubble}
-                {dots}
+              <Text dimColor maxLines={1}>
+                {r.task}
+              </Text>
+              <Box borderStyle="round" borderColor="suggestion" paddingX={1}>
+                <Text italic maxLines={2}>
+                  💬 {r.bubble}
+                  {dots}
+                </Text>
+              </Box>
+              <Progress label={`${displayName(r.type)} working`} />
+              <Text dimColor>
+                {fmtTokens(r.tokens)} tokens · {r.tools} tool calls · {fmtTime(now - r.startedAt)}
               </Text>
             </Box>
-            <Progress label={`${displayName(r.type)} working`} />
-            <Text dimColor>
-              {fmtTokens(r.tokens)} tokens · {r.tools} tool calls · {fmtTime(now - r.startedAt)}
-            </Text>
           </Box>
         ))}
 
@@ -408,7 +417,7 @@ export const register: Register = on => {
             <Text bold>Finished</Text>
             {finished.slice(-6).map(r => (
               <Box key={r.id} flexDirection="row" columnGap={1}>
-                {robot(`face-${r.id}-done`, 40)}
+                {robot(`face-${r.id}-done`, ROW_PICTURE)}
                 <Text dimColor={r.status === 'done'} color={r.status === 'failed' ? 'error' : undefined} maxLines={1}>
                   {r.status === 'done' ? '✓' : r.status === 'failed' ? '✗' : '■'} {displayName(r.type)} #{r.run} · {r.task} ·{' '}
                   {fmtTokens(r.tokens)} tok · {r.tools} tools · {fmtTime((r.endedAt ?? now) - r.startedAt)}

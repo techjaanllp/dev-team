@@ -52,7 +52,7 @@ test('a running agent shows its card, bubble and stage, on every surface', async
   }
 })
 
-test('every agent is pictured with the whole animated robot.svg in a circle', async ($, on) => {
+test('every agent is pictured with the whole animated robot.svg in a rounded rectangle', async ($, on) => {
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('agent.spawn', () => ({ model: 'test-model', agentId: 's1' }))
   on('agent.report', () => ({ text: 'Audit done' }) as never)
@@ -71,14 +71,14 @@ test('every agent is pictured with the whole animated robot.svg in a circle', as
     subagentType: 'dev-team:security',
   })
 
-  for (const size of [96, 40]) {
+  for (const [width, height] of [[130, 156], [40, 48]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
     const picture = await ui.find({ type: 'Svg' })
-    expect(picture?.props.width).toBe(size)
-    expect(picture?.props.height).toBe(size)
+    expect(picture?.props.width).toBe(width)
+    expect(picture?.props.height).toBe(height)
     expect(picture?.props.isInteractive).toBe(true)
     expect(String(picture?.props.source)).toContain(file) // the file itself, unedited
-    expect(picture?.props.source).toMatch(/<circle cx="500" cy="620" r="670"/)
+    expect(picture?.props.source).toMatch(/<rect width="1000" height="1200" rx="90"/)
     await ui.unmount()
     // Finished: the same picture, smaller.
     await $.agent.report({ agentId: 's1', status: 'completed', text: 'Audit done' } as never)
@@ -87,7 +87,7 @@ test('every agent is pictured with the whole animated robot.svg in a circle', as
   expect(read.length).toBeGreaterThan(0)
 })
 
-test('the board opens for dev-team agents only', async ($, on) => {
+test('every agent gets a card and opens the board, whatever plugin it is from', async ($, on) => {
   const opened: string[] = []
   on('ui.open', (_, e) => {
     opened.push(e.id)
@@ -95,20 +95,34 @@ test('the board opens for dev-team agents only', async ($, on) => {
   })
   let n = 0
   on('agent.spawn', () => ({ model: 'test-model', agentId: `o${++n}` }))
-  const spawn = (subagentType: string) =>
-    $.agent.spawn({ ...SPAWN, tool_use_id: subagentType, prompt: 'Work', description: 'Work', subagentType })
 
-  for (const other of ['general-purpose', 'other-plugin:developer', 'constructor']) await spawn(other)
-  expect(opened).toEqual([])
-  await spawn('dev-team:docs-writer')
-  expect(opened).toEqual(['agents-board'])
+  for (const subagentType of ['general-purpose', 'other-plugin:developer', 'dev-team:docs-writer', 'constructor'])
+    await $.agent.spawn({ ...SPAWN, tool_use_id: subagentType, prompt: 'Work', description: 'Work', subagentType })
+  expect(opened).toEqual(['agents-board', 'agents-board', 'agents-board', 'agents-board'])
 
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
-  expect((await ui.find({ type: 'Text', text: /Docs writer/ }))?.text).toMatch(/Docs writer/)
-  expect(await ui.find({ type: 'Text', text: /general-purpose/ })).toBeUndefined()
+  for (const name of [/General purpose/, /Developer/, /Docs writer/, /Constructor/])
+    expect((await ui.find({ type: 'Text', text: name }))?.text).toMatch(name)
   // No row of stages at the top.
   expect(await ui.find({ type: 'Text', text: /○ Plan/ })).toBeUndefined()
   await ui.unmount()
+})
+
+test('a prompt the person sends opens the board; a background notice does not', async ($, on) => {
+  const opened: string[] = []
+  on('ui.open', (_, e) => {
+    opened.push(e.id)
+    return { value: { isPlaced: true } }
+  })
+  on('prompt.submit', (_, e) => ({ text: e.text }) as never)
+  const submit = (kind: string) =>
+    $.prompt.submit({ text: 'hello', turnId: undefined, wait: false, origin: { kind } } as never)
+
+  await submit('task-notification')
+  await submit('peer')
+  expect(opened).toEqual([])
+  for (const kind of ['composer', 'sdk', 'bridge']) await submit(kind)
+  expect(opened).toEqual(['agents-board', 'agents-board', 'agents-board'])
 })
 
 test('a second run of the same agent counts as a loop', async ($, on) => {
